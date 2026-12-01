@@ -53,7 +53,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/mmqmdv/dsh-activity-orb",
-            "commit": "3f15664bda9be0b324d17e772f74e825ae2e237e"
+            "commit": "4935c07a5a066af8436e18bb3820d90ae12046e3"
           },
           "engines": {
             "dsh": ">=0.2.0-0"
