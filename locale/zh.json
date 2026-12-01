@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "桌面活动球",
+    "description": "一个置顶的 200×200 透明角色，显示 DeepSeek Harness 最近活跃会话的状态。内置思考、运行、等待、完成、出错、空闲和离线七张图片，等待回答和等待授权共用一张。单击可打开 DSH 窗口，拖动后记住位置，右键可退出。每次运行的快照默认只保存图片状态和运行信息，开启 activityDetails 可在本地快照中保存会话活动摘要。数据默认存放在 %LOCALAPPDATA%\\dsh-activity-orb，可用 stateDir 修改。"
+  }
+}

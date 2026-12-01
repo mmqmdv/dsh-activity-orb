@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="orbBody" x1="0.25" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#5C8CFF"/>
+      <stop offset="1" stop-color="#1B3AA8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="18" cy="18" r="9.4" fill="url(#orbBody)"/>
+  <circle cx="18" cy="18" r="12.7" fill="none" stroke="#4C7BF5" stroke-opacity="0.4" stroke-width="1.5"/>
+  <path d="M 18 5.3 A 12.7 12.7 0 0 1 29 15.2" fill="none" stroke="#5EEAD4" stroke-width="2.3" stroke-linecap="round"/>
+  <circle cx="29" cy="15.2" r="1.5" fill="#5EEAD4"/>
+</svg>

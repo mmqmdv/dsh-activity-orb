@@ -1,0 +1,26 @@
+{
+  "name": "dsh-activity-orb",
+  "version": "1.0.1",
+  "type": "module",
+  "description": "Always-on-top Windows desktop orb that shows the status of the most recently active DeepSeek Harness session.",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "index.js",
+    "native/orb.ps1",
+    "native/images",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ]
+}

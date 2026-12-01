@@ -1,0 +1,14 @@
+# Desktop activity orb: a host-only bundle that shows the status of the most
+# recently active session on top of other applications.
+#
+# Optional config keys (edit the row's config mapping; the user's patch layer
+# survives upgrades):
+#   lang             'zh' (default) or 'en' for detailed snapshots
+#   activityDetails  false (default) or true to save conversation excerpts locally
+#   stateDir         defaults to %LOCALAPPDATA%\dsh-activity-orb
+- insert:
+    - id: activity-orb
+      name: dsh-activity-orb
+      config:
+        lang: zh
+        activityDetails: false

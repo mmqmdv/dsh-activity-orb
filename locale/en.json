@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Desktop activity orb",
+    "description": "A 200×200 always-on-top character that shows the status of the most recently active DeepSeek Harness session. It includes seven faces for thinking, running, waiting, completion, errors, idle and offline. Waiting for an answer and waiting for approval share the same face. Click to open DSH, drag to save the position, or right-click to quit. Snapshots record the face and run information by default. Enable activityDetails to save local session activity summaries. The data directory defaults to %LOCALAPPDATA%\\dsh-activity-orb and can be changed with stateDir."
+  }
+}
