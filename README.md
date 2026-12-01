@@ -8,6 +8,10 @@ A draggable Windows desktop character that shows the status of the most recently
 | :---: | :---: | :---: |
 | ![托腮思考的角色](native/images/think.png) | ![操作电脑的角色](native/images/running.png) | ![举手庆祝的角色](native/images/done.png) |
 
+| 等待 / Waiting | 出错 / Error | 空闲 / Idle | 离线 / Offline |
+| :---: | :---: | :---: | :---: |
+| ![等待回答或授权的角色](native/images/wait.png) | ![带警告提示的角色](native/images/error.png) | ![捧杯休息的角色](native/images/idle.png) | ![带断线提示的角色](native/images/offline.png) |
+
 ## 运行环境
 
 - Windows 10 或 11，需要 Windows PowerShell 5.1 和 WPF。
