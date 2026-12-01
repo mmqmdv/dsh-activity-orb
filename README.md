@@ -1,5 +1,6 @@
 # DSH 桌面活动球 / Desktop Activity Orb
 
+DSH在操作浏览器或者其他应用时，应用会覆盖DSH窗口，我们没办法实时获取DSH是工作还是已经完成了。面临这个问题，制作了这个可以反馈DSH实时状态的插件。
 DSH 桌面活动球是 DeepSeek Harness 的 Windows 桌面插件。一个可拖动、始终置顶的透明角色，会根据最近活跃的会话切换表情。你可以在别的窗口里看到 DSH 是在思考、运行工具、等你回答或授权，还是已经完成。单击角色可切回 DSH，拖动后会记住位置。状态数据保存在本机，默认快照只记录表情和运行信息。
 
 A draggable Windows desktop character that shows the status of the most recently active DeepSeek Harness session. Click it to bring DSH to the front. Activity snapshots stay on your computer.
