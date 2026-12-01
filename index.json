@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "mmqmdv 的 DSH 插件索引",
+    "en": "mmqmdv DSH plugin index"
+  },
+  "description": {
+    "zh": "桌面伴侣与交互类的 DeepSeek Harness 插件。",
+    "en": "Desktop companion and interaction plugins for DeepSeek Harness."
+  },
+  "metadata": {
+    "categories": {
+      "desktop": {
+        "title": {
+          "zh": "桌面",
+          "en": "Desktop"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-activity-orb",
+      "title": {
+        "zh": "桌面活动球",
+        "en": "Desktop activity orb"
+      },
+      "description": {
+        "zh": "一个 200×200 的置顶透明角色，实时显示最近活跃会话在思考、运行工具、等你回答、等你授权、完成、出错还是空闲。单击拉回 DSH 窗口，拖动记住位置，右键退出。",
+        "en": "A 200×200 always-on-top transparent character that shows whether the most recently active session is thinking, running a tool, waiting for you, waiting for approval, finished, errored or idle. Click to bring DSH forward, drag to reposition, right-click to quit."
+      },
+      "icon": "icon.svg",
+      "author": "mmqmdv",
+      "homepage": "https://github.com/mmqmdv/dsh-activity-orb#readme",
+      "repository": {
+        "url": "https://github.com/mmqmdv/dsh-activity-orb"
+      },
+      "metadata": {
+        "category": "desktop",
+        "keywords": [
+          "desktop",
+          "orb",
+          "always-on-top",
+          "status",
+          "wpf",
+          "windows"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.1",
+          "publishTimestamp": 1796091619,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/mmqmdv/dsh-activity-orb",
+            "commit": "3f15664bda9be0b324d17e772f74e825ae2e237e"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0"
+          }
+        }
+      ]
+    }
+  ]
+}
