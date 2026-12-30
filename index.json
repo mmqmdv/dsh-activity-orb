@@ -29,7 +29,7 @@
         "zh": "一个 200×200 的置顶透明角色，实时显示最近活跃会话在思考、运行工具、等你回答、等你授权、完成、出错还是空闲。单击拉回 DSH 窗口，拖动记住位置，右键可重置位置或退出。",
         "en": "A 200×200 always-on-top transparent character that shows whether the most recently active session is thinking, running a tool, waiting for you, waiting for approval, finished, errored or idle. Click to bring DSH forward, drag to reposition, right-click to reset position or quit."
       },
-      "icon": "icon.svg",
+      "icon": "https://raw.githubusercontent.com/mmqmdv/dsh-activity-orb/main/icon.svg",
       "author": "mmqmdv",
       "homepage": "https://github.com/mmqmdv/dsh-activity-orb#readme",
       "repository": {
