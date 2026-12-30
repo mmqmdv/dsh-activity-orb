@@ -17,13 +17,13 @@ A draggable Windows desktop character that shows the status of the most recently
 ## 运行环境
 
 - Windows 10 或 11，需要 Windows PowerShell 5.1 和 WPF。
-- DeepSeek Harness Desktop，需要由本机桌面宿主加载插件。最低兼容的 DSH 版本尚未确认。
+- DeepSeek Harness Desktop 0.4.x（按 0.4.0-rc.1 适配）；旧版 DSH 请继续使用 1.0.1。
 - 七张 PNG 随包分发。Python、Pillow 和 NumPy 仅用于从原图重新生成素材。
 
 ## 安装
 
 1. 打开 DeepSeek Harness Desktop，在侧栏选择 **插件 → 添加插件**。
-2. 将下面的仓库地址粘贴到安装框，完成安装并启用。若桌面端提示重启，请重开 DSH。
+2. 将下面的仓库地址粘贴到安装框；本地开发时也可在“添加插件”中选择项目目录。完成安装并启用。若桌面端提示重启，请重开 DSH。
 
    ```text
    https://github.com/mmqmdv/dsh-activity-orb
@@ -56,13 +56,13 @@ A draggable Windows desktop character that shows the status of the most recently
 | --- | --- |
 | 单击角色 | 把 DSH 窗口拉到最前（最小化则还原） |
 | 拖动角色 | 移动位置，松手后记住（存的是角色右下角，改尺寸也不会漂） |
-| 右键角色 | 打开 DSH / 退出 |
+| 右键角色 | 打开 DSH / 重置位置 / 退出；菜单文案跟随 `lang` |
 
 角色窗口大小为 200 × 200，使用透明背景。
 
 ## 延迟
 
-1.0.0 从「会话状态变化」到「角色换图」的端到端延迟中位约 53 ms，样本最大约 89 ms（Windows、PowerShell 5.1 + WPF，2026-11-27，各 12 次样本）。
+1.0.0 从「会话状态变化」到「角色换图」的端到端延迟中位约 53 ms，样本最大约 89 ms（Windows、PowerShell 5.1 + WPF，2026-11-27，各 12 次样本）。1.1.0 调整了状态机与启动回放，尚未重新测量延迟。
 
 | 环节 | 改前 | 改后 |
 | --- | --- | --- |
@@ -73,8 +73,8 @@ A draggable Windows desktop character that shows the status of the most recently
 
 ## 实现
 
-1. **宿主插件**（`index.js`）跟踪最近活跃的会话，并根据尚未完成的操作决定图片。优先显示等待授权，其次是等待回答、执行工具和思考。图片变化时立即原子写入快照，写入失败会重试。开启详情后，同一张图片下的活动更新会合并写入，内容相同的快照会跳过。
-2. **桌面伴侣**（`native/orb.ps1`，PowerShell 5.1 + WPF）每 60 ms 检查快照修改时间。短暂读取失败时继续显示上一张图并重试，持续失败约 1.5 秒后切换为离线图。宿主退出或插件卸载时，伴侣退出。
+1. **宿主插件**（`index.js` + `src/state.js`）跟踪最近活跃的顶层会话，并根据尚未完成的操作决定图片。优先显示等待授权，其次是等待回答、执行工具和思考。插件启动时会回放已有顶层会话日志以恢复正在进行的轮次，不跟随 `subagent` 子会话。图片变化时立即原子写入快照，写入失败会重试。开启详情后，同一张图片下的活动更新会合并写入，内容相同的快照会跳过。
+2. **桌面伴侣**（`native/orb.ps1`，PowerShell 5.1 + WPF）每 60 ms 检查快照修改时间。短暂读取失败时继续显示上一张图并重试，持续失败约 1.5 秒后切换为离线图。窗口位置按整个虚拟桌面校验，可保留副屏位置；右键“重置位置”可移回主屏。宿主退出或插件卸载时，伴侣退出。
 
 默认数据目录为 `%LOCALAPPDATA%\dsh-activity-orb\`。每个插件实例使用自己的运行子目录，位置记忆和错误日志保存在父目录。
 
@@ -88,8 +88,15 @@ A draggable Windows desktop character that shows the status of the most recently
 ## 已知限制
 
 - 活动详情可在 DSH 窗口查看。开启 `activityDetails` 后，本地快照还会保存标题、计时和活动摘要，摘要可能含有提问、回复、推理或命令参数。此开关仅控制快照内容。
-- 浮球跟随最近活跃的会话。纯浏览器环境无法显示本机桌面浮球。
+- 浮球跟随最近活跃的顶层会话。纯浏览器环境无法显示本机桌面浮球。
+- 浮球只跟随顶层用户会话，不跟随 `subagent` 子会话；每个 DSH 实例会启动自己的浮球。
 - 独占全屏的应用可能盖住浮球。
+
+## 开发与验证
+
+- 宿主代码是纯 ESM，无运行时依赖、无需编译；`src/state.js` 是与 Cordis、文件系统和桌面窗口无关的纯状态机。
+- 需要 Node.js 24.22.3+（或 DSH 内置的同等 Node 运行时），运行 `npm test` 或 `node --test`。测试覆盖审批配对、独立压缩、子代理标签、回合结束映射、启动回放与退出清理。
+- `native/orb.ps1` 必须保持纯 ASCII；修改后使用 Windows PowerShell 5.1 解析器检查语法。
 
 ## 配置
 

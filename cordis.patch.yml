@@ -3,7 +3,7 @@
 #
 # Optional config keys (edit the row's config mapping; the user's patch layer
 # survives upgrades):
-#   lang             'zh' (default) or 'en' for detailed snapshots
+#   lang             'zh' (default) or 'en' for detailed snapshots and the orb menu
 #   activityDetails  false (default) or true to save conversation excerpts locally
 #   stateDir         defaults to %LOCALAPPDATA%\dsh-activity-orb
 - insert:

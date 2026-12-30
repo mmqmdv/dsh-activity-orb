@@ -1,13 +1,39 @@
 {
   "name": "dsh-activity-orb",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "module",
   "description": "Always-on-top Windows desktop orb that shows the status of the most recently active DeepSeek Harness session.",
+  "author": "mmqmdv",
+  "license": "MIT",
+  "homepage": "https://github.com/mmqmdv/dsh-activity-orb#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mmqmdv/dsh-activity-orb.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mmqmdv/dsh-activity-orb/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "desktop",
+    "windows",
+    "status"
+  ],
   "main": "index.js",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check src/state.js && node --test",
+    "test": "node --test"
   },
   "dsh": {
     "bundle": {
@@ -16,6 +42,7 @@
   },
   "files": [
     "index.js",
+    "src",
     "native/orb.ps1",
     "native/images",
     "cordis.patch.yml",
