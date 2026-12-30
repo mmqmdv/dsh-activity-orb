@@ -12,6 +12,8 @@ param(
   [Parameter(Mandatory = $true)][string]$RunnerPath,
   [Parameter(Mandatory = $true)][string]$WindowPath,
   [Parameter(Mandatory = $true)][string]$RunId,
+  [string]$Lang = 'zh',
+  [string]$ExePath = '',
   # Opt-in latency tracing: each applied face appends "<state ts> <applied at> <art>".
   [string]$DiagPath = ''
 )
@@ -25,6 +27,8 @@ $OfflineAfterMs = 1500
 $LegacyPanelWidth = 372
 $LegacyPanelHeight = 620
 $FaceKeys = @('think', 'running', 'wait', 'error', 'done', 'idle', 'offline')
+$script:UiEnglish = $Lang -eq 'en'
+$script:DshExePath = $ExePath
 
 Add-Type -Namespace OrbNative -Name Win -MemberDefinition @'
 [System.Runtime.InteropServices.DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
@@ -121,7 +125,11 @@ function Save-WindowPosition {
 }
 
 function Restore-WindowPosition {
-  $area = [System.Windows.SystemParameters]::WorkArea
+  $primary = [System.Windows.SystemParameters]::WorkArea
+  $screenLeft = [double][System.Windows.SystemParameters]::VirtualScreenLeft
+  $screenTop = [double][System.Windows.SystemParameters]::VirtualScreenTop
+  $screenRight = $screenLeft + [double][System.Windows.SystemParameters]::VirtualScreenWidth
+  $screenBottom = $screenTop + [double][System.Windows.SystemParameters]::VirtualScreenHeight
   $right = [double]::NaN
   $bottom = [double]::NaN
   try {
@@ -139,15 +147,23 @@ function Restore-WindowPosition {
   } catch {
   }
   $valid = ($right -eq $right) -and ($bottom -eq $bottom) -and
-    ($right -gt ($area.Left + $BallSize)) -and ($right -le ($area.Right + 40)) -and
-    ($bottom -gt ($area.Top + $BallSize)) -and ($bottom -le ($area.Bottom + 40))
+    ($right -gt ($screenLeft + $BallSize)) -and ($right -le ($screenRight + 40)) -and
+    ($bottom -gt ($screenTop + $BallSize)) -and ($bottom -le ($screenBottom + 40))
   if ($valid) {
     $script:AnchorRight = $right
     $script:AnchorBottom = $bottom
   } else {
-    $script:AnchorRight = $area.Right - 12
-    $script:AnchorBottom = $area.Bottom - 12
+    $script:AnchorRight = $primary.Right - 12
+    $script:AnchorBottom = $primary.Bottom - 12
   }
+}
+
+function Reset-WindowPosition {
+  $primary = [System.Windows.SystemParameters]::WorkArea
+  $script:AnchorRight = $primary.Right - 12
+  $script:AnchorBottom = $primary.Bottom - 12
+  Apply-Bounds
+  Save-WindowPosition
 }
 
 function Apply-Bounds {
@@ -159,9 +175,26 @@ function Apply-Bounds {
 
 function Bring-DshToFront {
   try {
-    $target = Get-Process | Where-Object {
-      $_.MainWindowHandle -ne [IntPtr]::Zero -and $_.ProcessName -like '*DeepSeek*'
-    } | Select-Object -First 1
+    $windowed = @(Get-Process | Where-Object {
+      $_.MainWindowHandle -ne [IntPtr]::Zero
+    })
+    $target = $null
+    if (-not [string]::IsNullOrEmpty($script:DshExePath)) {
+      foreach ($candidate in $windowed) {
+        try {
+          if ($candidate.Path -ieq $script:DshExePath) {
+            $target = $candidate
+            break
+          }
+        } catch {
+        }
+      }
+    }
+    if ($null -eq $target) {
+      $target = $windowed | Where-Object {
+        $_.ProcessName -like '*DeepSeek*'
+      } | Select-Object -First 1
+    }
     if ($null -ne $target) {
       [void][OrbNative.Win]::ShowWindowAsync($target.MainWindowHandle, 9)
       [void][OrbNative.Win]::SetForegroundWindow($target.MainWindowHandle)
@@ -298,13 +331,24 @@ $script:Ball.Add_MouseLeftButtonDown({
 $script:Ball.Add_MouseRightButtonUp({ $script:Menu.IsOpen = $true })
 
 $script:Menu = New-Object System.Windows.Controls.ContextMenu
+function Get-UiText {
+  param([string]$English, [int[]]$ChineseCodes)
+  if ($script:UiEnglish) { return $English }
+  $builder = New-Object System.Text.StringBuilder
+  foreach ($code in $ChineseCodes) { [void]$builder.Append([char]$code) }
+  return $builder.ToString()
+}
 $openItem = New-Object System.Windows.Controls.MenuItem
-$openItem.Header = 'Open DSH'
+$openItem.Header = (Get-UiText 'Open' @(0x6253, 0x5F00)) + ' DSH'
 $openItem.Add_Click({ Bring-DshToFront })
 [void]$script:Menu.Items.Add($openItem)
+$resetItem = New-Object System.Windows.Controls.MenuItem
+$resetItem.Header = Get-UiText 'Reset position' @(0x91CD, 0x7F6E, 0x4F4D, 0x7F6E)
+$resetItem.Add_Click({ Reset-WindowPosition })
+[void]$script:Menu.Items.Add($resetItem)
 [void]$script:Menu.Items.Add((New-Object System.Windows.Controls.Separator))
 $quitItem = New-Object System.Windows.Controls.MenuItem
-$quitItem.Header = 'Quit orb'
+$quitItem.Header = Get-UiText 'Quit orb' @(0x9000, 0x51FA, 0x6D3B, 0x52A8, 0x7403)
 $quitItem.Add_Click({ $script:Finished = $true })
 [void]$script:Menu.Items.Add($quitItem)
 $script:Ball.ContextMenu = $script:Menu
